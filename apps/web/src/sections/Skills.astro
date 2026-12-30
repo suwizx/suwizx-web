@@ -1,0 +1,20 @@
+---
+import SkillBadge from "@/components/SkillBadge.astro";
+import { skillGroups } from "@/data/skills";
+---
+
+<section class="flex flex-col gap-4">
+  <h2 class="font-bold text-2xl">Technical Skills</h2>
+  {
+    skillGroups.map((group) => (
+      <div class="flex flex-col gap-2">
+        <h3 class="font-medium text-xl">{group.title}</h3>
+        <div class="flex flex-wrap gap-2">
+          {group.skills.map((skill) => (
+            <SkillBadge {...skill} />
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>

@@ -1,0 +1,75 @@
+---
+import BkkjsLogo from "@/assets/logos/bkkjs.svg";
+import creasyLogo from "@/assets/logos/creasy.png";
+import itcampLogo from "@/assets/logos/itcamp.jpg";
+import itkmitlLogo from "@/assets/logos/itkmitl.svg";
+import ophLogo from "@/assets/logos/oph.jpg";
+import StupidLogo from "@/assets/logos/stupid.svg";
+import tobeLogo from "@/assets/logos/tobe.jpg";
+import ywcLogo from "@/assets/logos/ywc.png";
+import Chip from "@/components/Chip.astro";
+import Logo from "@/components/Logo.astro";
+---
+
+<section class="flex flex-col gap-4 w-full">
+  <p class="inline">
+    I am Suwijak Promsatid, a full-stack TypeScript developer and third-year
+    student in{" "}
+    <Chip tooltip="Information Technology at KMITL">
+      <Logo src={itkmitlLogo} size={20} />
+      IT@KMITL
+    </Chip>{" "}
+    and an alumnus of{" "}
+    <Chip tooltip="Young Webmasters Camp 20">
+      <Logo src={ywcLogo} size={20} />
+      YWC20
+    </Chip>{" "}
+    in the Web Programming major.
+  </p>
+  <p>
+    I build and ship web applications with React, Next.js and SvelteKit on
+    Cloudflare Workers, including official event platforms for KMITL's
+    IT faculty. I interned at Softnetics on internal operations tooling for
+    point-of-sale fleets, and I use AI coding agents such as Claude Code
+    daily, with automated tests and code review to check their work.
+  </p>
+  <p>
+    I actively participate in tech events and meetups such as{" "}
+    <Chip tooltip="BKK.JS">
+      <BkkjsLogo class="w-10 h-5 text-foreground" />
+      BKK.JS
+    </Chip>{" "}
+    and{" "}
+    <Chip tooltip="Stupid Hackathon 9">
+      <StupidLogo class="w-5 h-5 text-foreground" />
+      Stupid Hack
+    </Chip>{" "}
+    . I am also an active contributor to various activities at IT KMITL,
+    including the{" "}
+    <Chip tooltip="IT KMITL Open House">
+      <Logo src={ophLogo} size={20} class="rounded-sm" />
+      IT Open House
+    </Chip>{" "}
+    ,{" "}
+    <Chip tooltip="TobeIT">
+      <Logo src={tobeLogo} size={20} class="rounded-sm" />
+      TobeIT
+    </Chip>{" "}
+    , and{" "}
+    <Chip tooltip="IT Camp">
+      <Logo src={itcampLogo} size={20} class="rounded-sm" />
+      IT Camp
+    </Chip>{" "}
+    , etc.
+  </p>
+  <p>
+    Additionally, my friends and I co-founded a technology club called "
+    <Chip tooltip="Creasy Club">
+      <Logo src={creasyLogo} size={20} class="rounded-sm" />
+      Creasy Club
+    </Chip>
+    ", inspired by Creatorsgarten, with the goal of sharing knowledge and
+    experiences with others. We have organized several tech conferences and
+    plan to host many more activities in the future.
+  </p>
+</section>

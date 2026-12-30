@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import creasyLogo from "@/assets/logos/creasy.png";
+import itkmitlLogo from "@/assets/logos/itkmitl.svg";
+import ywcLogo from "@/assets/logos/ywc.png";
+import portrait from "@/assets/suwijak-promsatid.jpg";
+import Logo from "@/components/Logo.astro";
+import Tooltip from "@/components/Tooltip.astro";
+import { socialLinks } from "@/data/links";
+---
+
+<section class="flex flex-col gap-8 w-full">
+  <Image
+    src={portrait}
+    alt="Suwijak Promsatid"
+    width={150}
+    height={150}
+    densities={[1, 2, 3]}
+    fit="cover"
+    position="top"
+    priority
+    class="aspect-square w-[150px] rounded-full object-cover object-top"
+  />
+  <div class="flex flex-col gap-2">
+    <h1 class="font-bold text-2xl">
+      Suwijak Promsatid{" "}
+      <span class="font-normal text-muted-foreground text-sm">
+        he/him
+      </span>
+    </h1>
+    <div class="flex items-center gap-2 flex-wrap">
+      <h2>suwizx</h2>
+      <Icon name="lucide:dot" aria-hidden="true" class="size-6" />
+      <div class="flex items-center gap-3">
+        {socialLinks.map((item) => (
+          <Tooltip text={item.label}>
+            <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label}>
+              <Icon name={item.icon} aria-hidden="true" class="size-5" />
+            </a>
+          </Tooltip>
+        ))}
+        <Tooltip text="Webring">
+          <a
+            href="https://webring.wonderful.software#suwizx.dev"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="วงแหวนเว็บ"
+          >
+            <img
+              alt="วงแหวนเว็บ"
+              width="22"
+              height="22"
+              src="https://webring.wonderful.software/webring.black.svg"
+              class="dark:hidden block"
+            />
+            <img
+              alt="วงแหวนเว็บ"
+              width="22"
+              height="22"
+              src="https://webring.wonderful.software/webring.white.svg"
+              class="hidden dark:block"
+            />
+          </a>
+        </Tooltip>
+      </div>
+      <Icon name="lucide:dot" aria-hidden="true" class="size-6" />
+      <a
+        href="/works/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline hover:text-primary"
+      >
+        Download CV
+      </a>
+    </div>
+  </div>
+  <div class="flex flex-col gap-1">
+    <p class="flex items-center gap-2">
+      <Logo
+        src={itkmitlLogo}
+        size={20}
+        alt="IT KMITL Logo"
+        class="border size-5 border-border bg-card rounded-md p-1 box-content"
+      />
+      <span>
+        Undergraduate Student,{" "}
+        <a
+          href="https://www.it.kmitl.ac.th"
+          rel="noopener noreferrer"
+          target="_blank"
+          class="underline hover:text-primary"
+        >
+          <span class="inline sm:hidden">IT</span>
+          <span class="hidden sm:inline">Information Technology</span>
+        </a>
+        <span>
+          <span class="inline sm:hidden">@</span>
+          <span class="hidden sm:inline"> ,</span>
+        </span>
+        <a
+          href="https://www.kmitl.ac.th"
+          rel="noopener noreferrer"
+          target="_blank"
+          class="underline hover:text-primary"
+        >
+          KMITL
+        </a>
+      </span>
+    </p>
+    <p class="flex items-center gap-2">
+      <Logo
+        src={ywcLogo}
+        size={20}
+        alt="Young Webmaster Camp Logo"
+        class="border size-5 border-border bg-card rounded-md p-1 box-content"
+      />
+      <a
+        href="https://ywc20.ywc.in.th"
+        rel="noopener noreferrer"
+        target="_blank"
+        class="underline hover:text-primary"
+      >
+        Young Webmaster Camp 20
+      </a>
+    </p>
+    <p class="flex items-center gap-2">
+      <Logo
+        src={creasyLogo}
+        size={20}
+        alt="Creasy Club Logo"
+        class="border size-5 border-border bg-card rounded-md p-1 box-content"
+      />
+      Co-founder of{" "}
+      <a
+        href="https://creasy.club"
+        rel="noopener noreferrer"
+        target="_blank"
+        class="underline hover:text-primary"
+      >
+        Creasy Club
+      </a>
+    </p>
+  </div>
+</section>

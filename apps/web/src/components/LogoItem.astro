@@ -1,0 +1,24 @@
+---
+import type { ImageMetadata } from "astro";
+import Logo from "./Logo.astro";
+
+interface Props {
+  logo: ImageMetadata;
+  title: string;
+  description: string;
+}
+
+const { logo, title, description } = Astro.props;
+---
+
+<li class="flex gap-3">
+  <Logo
+    src={logo}
+    size={48}
+    class="mt-1 size-12 shrink-0 rounded-md border border-border bg-white object-contain p-0.5"
+  />
+  <div>
+    <h3 class="font-semibold">{title}</h3>
+    <p>{description}</p>
+  </div>
+</li>

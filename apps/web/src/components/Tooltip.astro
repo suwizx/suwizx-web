@@ -1,0 +1,96 @@
+---
+/**
+ * CSS-only tooltip. Put the trigger in the default slot.
+ * It is hidden from screen readers, so the trigger needs its own accessible name.
+ */
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+
+<span class:list={["tooltip", className]}>
+  <slot />
+  <span class="tip" aria-hidden="true">{text}<slot name="icon" /></span>
+</span>
+
+<style>
+  .tooltip {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  /* display: none keeps closed tooltips from widening the page */
+  .tip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    width: max-content;
+    max-width: 16rem;
+    margin-bottom: 5px;
+    padding: 0.375rem 0.75rem;
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    translate: -50% 0;
+  }
+
+  /* Where supported, shift the tooltip back inside the page when it sits near an edge */
+  @supports (justify-self: anchor-center) and (anchor-scope: --tip) {
+    .tooltip {
+      position: static;
+      anchor-name: --tip;
+      anchor-scope: --tip;
+    }
+
+    .tip {
+      position-anchor: --tip;
+      bottom: anchor(top);
+      right: 0;
+      left: 0;
+      justify-self: anchor-center;
+      translate: none;
+    }
+  }
+
+  /* Arrow, which also bridges the gap so the pointer can reach the tooltip */
+  .tip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--foreground);
+    clip-path: polygon(calc(50% - 5px) 0, calc(50% + 5px) 0, 50% 100%);
+  }
+
+  .tooltip:hover > .tip,
+  .tooltip:has(:focus-visible) > .tip {
+    display: flex;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tooltip:hover > .tip,
+    .tooltip:has(:focus-visible) > .tip {
+      animation: tip-in 150ms ease-out;
+    }
+  }
+
+  @keyframes tip-in {
+    from {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+</style>

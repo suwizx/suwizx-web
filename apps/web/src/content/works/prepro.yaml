@@ -1,0 +1,20 @@
+order: 11
+title: Pre-Programming 68 Website
+role: Full-stack Developer
+period: Jan 2025 – Jun 2025
+image: ../../assets/works/prepro.png
+description:
+- Activity information, participant registration and learning resources for the IT@KMITL freshman programming
+  bootcamp.
+- Built Google and Discord sign-in, and the IT student shop with ordering and payment-slip upload.
+- Independently built the back office for registrations and shop orders.
+tech:
+- Next.js
+- Hono
+- Drizzle ORM
+- Cloudflare D1
+- Cloudflare Workers
+- Motion
+- Tailwind CSS
+links:
+- https://prepro.it.kmitl.ac.th

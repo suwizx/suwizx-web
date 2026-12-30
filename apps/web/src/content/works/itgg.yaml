@@ -1,0 +1,10 @@
+order: 15
+title: ITGG2024 Website
+role: Full-stack Developer
+image: ../../assets/works/itgg.png
+description:
+- A website for InfoTech Gate Game 2024 by IT@KMITL, providing event details, schedules, and activities.
+tech:
+- Next.js
+- Tailwind CSS
+- GSAP

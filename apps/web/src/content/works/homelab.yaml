@@ -1,0 +1,22 @@
+order: 9
+title: Home Lab
+role: Networking & Infrastructure (Personal Project)
+image: ../../assets/works/homelab.webp
+description:
+- Run a home server on Proxmox VE, with an Ubuntu virtual machine hosting Docker and system services.
+- Set up a private network behind a dedicated router with NAT, DHCP and AdGuard Home as the local DNS
+  server.
+- Set up remote access through Cloudflare Tunnel, with SSH protected by Cloudflare Access.
+- Monitor the server, virtual machine and containers with Prometheus and Grafana.
+- Self-host Hermes Agent, an open-source AI agent connected to Telegram and Discord, and automate checks
+  for network anomalies and service updates with it.
+tech:
+- Proxmox VE
+- Ubuntu Server
+- Docker
+- AdGuard Home
+- Cloudflare Tunnel
+- Cloudflare Zero Trust
+- Prometheus
+- Grafana
+- Hermes Agent

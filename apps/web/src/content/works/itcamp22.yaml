@@ -1,0 +1,24 @@
+order: 7
+title: IT Camp 22 Website
+role: Full-stack Developer
+period: Dec 2025 – May 2026
+image: ../../assets/works/itcamp22.webp
+description:
+- Camp website and registration system on a Hono API with Cloudflare D1, shipped as an installable PWA
+  in a Turborepo monorepo with a separate staff operations app.
+- 'Main developer of the website: built the multi-step registration form, the application API and the
+  back office for reviewing applications and payments and managing staff accounts.'
+- Independently built a staff portal and a Discord bot that verifies staff members and checks voice-channel
+  attendance by department.
+tech:
+- Next.js
+- Hono
+- Drizzle ORM
+- Cloudflare D1
+- Cloudflare R2
+- Better Auth
+- Cloudflare Workers
+- Tailwind CSS
+- GSAP
+- Turborepo
+- Biome

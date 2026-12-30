@@ -1,0 +1,25 @@
+order: 1
+title: Creasy Photo
+featured: true
+role: Full-stack Developer
+period: Jul 2026 – Present
+image: ../../assets/works/creasy-photo.webp
+description:
+- Built a photo site for IT@KMITL events, where anyone can browse, search and download albums in Thai
+  or English.
+- Built face search that finds a person's photos from a selfie. The selfie is analyzed in the browser
+  and never uploaded; only a numeric description of the face is sent to the server for matching.
+tech:
+- SvelteKit
+- TypeScript
+- Elysia
+- Better Auth
+- Drizzle ORM
+- Cloudflare D1
+- Cloudflare R2
+- Cloudflare Workers
+- ONNX Runtime Web
+- Tailwind CSS
+- Playwright
+links:
+- https://photo.creasy.club

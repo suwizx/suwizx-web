@@ -1,0 +1,56 @@
+---
+import itkmitlLogo from "@/assets/logos/itkmitl.svg";
+import softneticsLogo from "@/assets/logos/softnetics.svg";
+import Logo from "@/components/Logo.astro";
+
+const logoClass =
+  "mt-1 size-12 shrink-0 rounded-md border border-border bg-white object-contain p-1";
+---
+
+<section class="flex flex-col gap-4 w-full">
+  <h2 class="text-2xl font-bold">Experience</h2>
+  <div class="flex flex-col gap-4">
+    <div class="flex gap-3">
+      <Logo src={softneticsLogo} size={48} class={logoClass} />
+      <div>
+        <h3 class="font-semibold text-lg">
+          Software Engineer Intern
+        </h3>
+        <p>Softnetics Co., Ltd.</p>
+        <p class="text-sm text-muted-foreground">
+          Apr 2026 – Jun 2026 · Bangkok, Thailand
+        </p>
+      </div>
+    </div>
+    <ul class="list-disc pl-5 flex flex-col gap-1">
+      <li>
+        Built an internal system for remote access to and management of a
+        fleet of point-of-sale (POS) devices.
+      </li>
+      <li>
+        Designed and built the Flutter Desktop system for Flutter Meetup
+        2026: <span lang="th">เดี๋ยวนี้คนยังใช้ Flutter อยู่อีกหรอ?</span>{" "}
+        (Flutter × Softnetics, True Digital Park) from an initial brief,
+        with a QR check-in kiosk, a real-time leaderboard and an AI
+        photobooth.
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="flex flex-col gap-4 w-full">
+  <h2 class="text-2xl font-bold">Education</h2>
+  <div class="flex flex-col gap-4">
+    <div class="flex gap-3">
+      <Logo src={itkmitlLogo} size={48} class={logoClass} />
+      <div>
+        <h3 class="font-semibold text-lg">
+          King Mongkut's Institute of Technology Ladkrabang
+        </h3>
+        <p>Bachelor of Science in Information Technology</p>
+        <p class="text-sm text-muted-foreground">
+          2024 – 2028 (expected) · Bangkok, Thailand
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

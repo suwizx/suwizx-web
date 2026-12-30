@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import LogoItem from "@/components/LogoItem.astro";
+import ShowMore from "@/components/ShowMore.astro";
+
+const activities = (await getCollection("activities"))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.order - b.order);
+const featured = activities.filter((activity) => activity.featured);
+const others = activities.filter((activity) => !activity.featured);
+---
+
+<section class="flex w-full flex-col gap-4">
+  <h2 class="font-bold text-2xl">Leadership &amp; Activities</h2>
+  <ul class="flex flex-col gap-4">
+    {
+      featured.map(({ logo, title, description }) => (
+        <LogoItem logo={logo} title={title} description={description} />
+      ))
+    }
+  </ul>
+  <ShowMore more={`Show ${others.length} more activities`} less="Show fewer activities">
+    <ul class="flex flex-col gap-4 pt-4">
+      {
+        others.map(({ logo, title, description }) => (
+          <LogoItem logo={logo} title={title} description={description} />
+        ))
+      }
+    </ul>
+  </ShowMore>
+</section>

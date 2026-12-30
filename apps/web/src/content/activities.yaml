@@ -1,0 +1,75 @@
+- id: co-founder-core-team-creasy-club-it-kmitl
+  order: 1
+  featured: true
+  title: Co-founder & Core Team, Creasy Club, IT@KMITL
+  logo: ../assets/logos/creasy.png
+  description: Co-founded a student-led technology community and launched the club's platform suite.
+- id: founder-tewport
+  order: 2
+  featured: true
+  title: Founder, Tewport
+  logo: ../assets/logos/tewport.svg
+  description: Founded a student-run activity where seniors help high school students prepare portfolios
+    for IT@KMITL; coordinated the team, ran its PR, reviewed portfolios as a tutor and built most of its
+    systems.
+- id: vice-head-pre-programming-68
+  order: 3
+  featured: true
+  title: Vice Head, Pre-Programming 68
+  logo: ../assets/logos/prepro.webp
+  description: Helped run the freshman programming bootcamp as its central coordinator and oversaw its
+    tech work; ran readiness checks and resolved on-site issues.
+- id: head-of-tech-it-3-kings-21
+  order: 4
+  featured: true
+  title: Head of Tech, IT·3·Kings 21
+  logo: ../assets/logos/it3k.svg
+  description: Lead the tech work for an event run by three universities; manage event data with the registration
+    team, answer website policy questions, and plan data access so every university's sports team sees
+    the same information, even with KMITL as host.
+- id: head-of-tech-it-camp-22
+  order: 5
+  title: Head of Tech, IT Camp 22
+  logo: ../assets/logos/itcamp22.webp
+  description: Took briefs from other teams, mainly art and registration, and discussed better options
+    with them before building; tracked the overall work against deadlines.
+- id: head-of-tech-sairahut-10
+  order: 6
+  title: Head of Tech, Sairahut 10
+  logo: ../assets/logos/sairahut.webp
+  description: Managed the project from game design with the activities team to wireframes for the art
+    team.
+- id: teaching-assistant-fundamental-web-programming-it-kmitl
+  order: 7
+  title: Teaching Assistant, Fundamental Web Programming, IT@KMITL
+  logo: ../assets/logos/itkmitl.svg
+  description: Answered students' questions during lectures.
+- id: teaching-assistant-it-camp-22
+  order: 8
+  title: Teaching Assistant, IT Camp 22
+  logo: ../assets/logos/itcamp22.webp
+  description: Taught campers to integrate Firebase into their final camp project and mentored an assigned
+    group throughout.
+- id: co-founder-speaker-shareit-creasy-club
+  order: 9
+  title: Co-founder & Speaker, ShareIT — Creasy Club
+  logo: ../assets/logos/creasy.png
+  description: Co-founded a tech talk event for sharing IT knowledge; helped find speakers, coordinated
+    the event, prepared the venue and gave a talk on WordPress Headless CMS.
+- id: teaching-assistant-it-kmitl-open-house-web-development-competition
+  order: 10
+  title: Teaching Assistant, IT@KMITL Open House Web Development Competition
+  logo: ../assets/logos/oph.jpg
+  description: Served as technical staff for the competition, supervising event flow and evaluating participants'
+    JavaScript and Express.js projects.
+- id: hackathon-mentor-tobeit-70-it-kmitl
+  order: 11
+  title: Hackathon Mentor, ToBeIT 70, IT@KMITL
+  logo: ../assets/logos/tobe70.webp
+  description: Held open consultations for teams seeking advice on their hackathon projects.
+- id: staff-tobeit-68-it-kmitl
+  order: 12
+  title: Staff, ToBeIT 68, IT@KMITL
+  logo: ../assets/logos/tobe.jpg
+  description: Hackathon Supervisor and House Mentor; helped teams find gaps in their projects through
+    questions, then refine their work.

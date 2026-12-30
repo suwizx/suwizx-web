@@ -1,0 +1,26 @@
+---
+import { Icon } from "astro-icon/components";
+import type { TechName } from "@/data/tech-icons";
+import TechIcon from "./TechIcon.astro";
+import Tooltip from "./Tooltip.astro";
+
+interface Props {
+  name: TechName;
+  link?: string;
+}
+
+const { name, link } = Astro.props;
+const Tag = link ? "a" : "span";
+const linkProps = link ? { href: link, target: "_blank", rel: "noreferrer" } : {};
+---
+
+<Tooltip text={name}>
+  <Tag
+    {...linkProps}
+    class="flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-nowrap"
+  >
+    <TechIcon name={name} />
+    {name}
+  </Tag>
+  {link && <Icon slot="icon" name="lucide:link" class="size-3" />}
+</Tooltip>

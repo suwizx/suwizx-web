@@ -1,0 +1,23 @@
+order: 14
+title: Webmaster Camp Web Apps (JWC14, YWC21)
+role: Developer
+period: Mar 2026 – Apr 2026 (JWC14) · Dec 2026 (YWC21)
+image: ../../assets/works/ywc21.webp
+description:
+- Built the question flow and first result page of the JWC14 quiz, which matches students with one of
+  four camp majors (content, design, programming or marketing) and exports the result as a shareable image.
+- 'Built two web apps used live on stage at YWC21: a full-screen countdown timer and a wheel that reveals
+  the presentation order of 10 houses. Both work offline as PWAs.'
+tech:
+- TypeScript
+- React
+- TanStack Start
+- Vite
+- Tailwind CSS
+- Motion
+- PWA
+- Cloudflare Workers
+- Cloudflare Pages
+links:
+- https://present21.ywc.in.th
+- https://countdown21.ywc.in.th

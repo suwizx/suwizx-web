@@ -1,0 +1,24 @@
+order: 5
+title: Sairahut 10
+role: Full-stack Developer
+period: Jul 2025 – Aug 2025
+image: ../../assets/works/sairahut.webp
+description:
+- Web application for the IT@KMITL Sairahut 10 activity, built in a monorepo with shared validation schemas
+  and types.
+- Built the QR code collection game, the quest system and most of the final-phase pages, including APIs
+  for quests and point transfers.
+- Led the response to two attacks on the live site. Set up Nginx rate limiting against a DDoS that the
+  attacker routed through Cloudflare Workers, which ruled out blocking by IP address, and added sign-in
+  checks to file uploads, with alerts on further attempts.
+tech:
+- Next.js
+- TypeScript
+- tRPC
+- Better Auth
+- PostgreSQL
+- Drizzle ORM
+- Zod
+- Turborepo
+- Docker
+- Nginx

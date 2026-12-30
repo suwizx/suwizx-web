@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import ShowMore from "./ShowMore.astro";
+import TechIcon from "./TechIcon.astro";
+import Tooltip from "./Tooltip.astro";
+
+interface Props {
+  work: CollectionEntry<"works">["data"];
+}
+
+const { work } = Astro.props;
+const [summary, ...details] = work.description;
+---
+
+<div class="flex flex-col gap-4">
+  {
+    work.image && (
+      <Image src={work.image} alt={work.title} width={544} layout="constrained" class="w-full bg-muted" />
+    )
+  }
+  <div>
+    <h3 class="font-semibold text-xl uppercase">{work.title}</h3>
+    <p class="font-mono text-primary text-sm uppercase">{work.role}</p>
+    {work.period && <p class="text-muted-foreground text-sm">{work.period}</p>}
+  </div>
+  <ul class="flex list-disc flex-col gap-1 pl-5">
+    <li>{summary}</li>
+  </ul>
+  {
+    details.length > 0 && (
+      <ShowMore more="More details" less="Less details" class="text-sm">
+        <ul class="flex list-disc flex-col gap-1 pt-2 pl-5 text-base">
+          {details.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </ShowMore>
+    )
+  }
+  <ul class="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground text-sm">
+    {
+      work.tech.map((name) => (
+        <li class="flex items-center gap-1">
+          <TechIcon name={name} />
+          {name}
+        </li>
+      ))
+    }
+  </ul>
+  {
+    work.links.map((link) => (
+      <Tooltip text="Visit Website" class="w-fit">
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-fit items-center gap-1 font-medium underline hover:text-primary"
+        >
+          {link.split("://")[1]}
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" class="size-[1.2em]" />
+        </a>
+        <Icon slot="icon" name="lucide:link" class="size-[1em]" />
+      </Tooltip>
+    ))
+  }
+</div>

@@ -1,0 +1,20 @@
+---
+import Tooltip from "./Tooltip.astro";
+
+/** Inline label with a logo, for names inside running text */
+interface Props {
+  tooltip: string;
+}
+
+const { tooltip } = Astro.props;
+---
+
+<Tooltip text={tooltip}>
+  <button
+    type="button"
+    aria-description={tooltip}
+    class="inline-flex w-fit items-center gap-1 rounded-md border border-border bg-card px-1 py-0.5"
+  >
+    <slot />
+  </button>
+</Tooltip>
