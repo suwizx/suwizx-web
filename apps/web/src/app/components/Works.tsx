@@ -258,6 +258,10 @@ const works: Work[] = [
       "Grafana",
       "Hermes Agent",
     ],
+    image: {
+      normal: "/works/lossless/homelab.webp",
+      small: "/works/lossy/homelab-lossy.jpg",
+    },
   },
   {
     title: "IT@KMITL Open House 2025 Website",
