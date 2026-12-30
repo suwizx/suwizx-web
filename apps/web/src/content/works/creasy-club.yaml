@@ -1,0 +1,24 @@
+order: 2
+title: Creasy Club Website
+featured: true
+role: Full-stack Developer
+period: Jul 2026
+image: ../../assets/works/creasy.png
+description:
+- Website for Creasy Club with member registration, profile management and event coordination.
+- Built "Login with Creasy", an OAuth 2.1 / OpenID Connect service that provides single sign-on for Creasy
+  Event, Photo and File, with PKCE, scoped permissions and user consent.
+- Built a developer dashboard where club members register their own OAuth apps and API keys, and a Discord
+  bot that verifies members through their linked accounts.
+tech:
+- TanStack Start
+- Hono
+- Better Auth
+- Drizzle ORM
+- Cloudflare D1
+- Cloudflare Workers
+- Tailwind CSS
+- shadcn/ui
+- Turborepo
+links:
+- https://creasy.club

@@ -1,0 +1,11 @@
+- id: young-webmaster-camp-20-ywc20-web-programming-major
+  order: 1
+  title: Young Webmaster Camp 20 (YWC20), Web Programming Major
+  logo: ../assets/logos/ywc.png
+  description: Selected top 20 of 273 for the Thai Webmaster Association bootcamp.
+- id: top-8-of-151-teams-afterklass-ai-hackathon-business-camp-6
+  order: 2
+  title: Top 8 of 151 Teams, Afterklass AI Hackathon Business Camp 6
+  logo: ../assets/logos/afterklass.webp
+  description: Awarded Honorable Mention; co-developed O-Guard, an AI e-learning platform for out-of-school
+    youth.

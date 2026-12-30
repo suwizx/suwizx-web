@@ -1,0 +1,16 @@
+order: 13
+title: IT Camp 21 Website
+role: Full-stack Developer
+period: Mar 2025 – May 2025
+image: ../../assets/works/itc.png
+description:
+- Camp website providing event details, schedules and activities, which handled 2,230 registrations.
+- Built the responsive multi-step registration form interface and the initial API for campers to confirm
+  their place.
+tech:
+- Next.js
+- PostgreSQL
+- Prisma ORM
+- NextAuth
+- Tailwind CSS
+- shadcn/ui

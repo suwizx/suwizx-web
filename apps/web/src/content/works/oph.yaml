@@ -1,0 +1,18 @@
+order: 10
+title: IT@KMITL Open House 2025 Website
+role: Frontend Developer
+period: Sep 2025 – Nov 2025
+image: ../../assets/works/oph.png
+description:
+- Official open house site serving 1,926 accounts, with booth voting and a digital stamp collection feature
+  for reward redemption.
+- 'Focused on the frontend UI: built responsive schedule, program, activity, contact and voting pages,
+  and added animations and an image gallery to the landing page.'
+tech:
+- React
+- TanStack Router
+- TanStack Query
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Motion

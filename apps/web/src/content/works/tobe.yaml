@@ -1,0 +1,20 @@
+order: 8
+title: ToBeIT 68 Website
+role: Full-stack Developer
+period: Sep 2024 – Nov 2024
+image: ../../assets/works/tobe.png
+description:
+- Official camp website for IT@KMITL that handled 1,285 registrations, with participant registration,
+  a learning management system and a project submission portal.
+- As part of the development team, built Google sign-in, the API for the first registration step, and
+  the project submission feature from database schema to UI. Also developed the participant profile and
+  quiz interfaces.
+tech:
+- Next.js
+- Hono
+- Cloudflare Workers
+- Cloudflare D1
+- Cloudflare R2
+- Drizzle ORM
+- Tailwind CSS
+- shadcn/ui

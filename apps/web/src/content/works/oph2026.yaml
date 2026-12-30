@@ -1,0 +1,27 @@
+order: 4
+title: IT@KMITL Open House 2026 Opening Game
+featured: true
+role: Full-stack Developer
+period: Aug 2026 – Sep 2026
+image: ../../assets/works/oph2026.webp
+description:
+- Built a five-minute interactive show, used live at the opening ceremony, where the audience joins from
+  their phones and plays one spaceship mission together, in sync with the stage screen.
+- Built the real-time WebSocket server and an operator console for running the show, load-tested with
+  300 simulated players and no disconnections.
+- Produced the show's narration with Gemini text-to-speech, with key scenes advancing when the narration
+  ends.
+- Built a live Q&A section, also used at the event, where the audience sends questions from their phones
+  and Gemini reads them aloud, with the audio prepared as each question arrives for immediate playback.
+tech:
+- React
+- TypeScript
+- Bun
+- Elysia
+- WebSocket
+- PostgreSQL
+- Drizzle ORM
+- Docker
+- Tailwind CSS
+- Playwright
+- Gemini TTS

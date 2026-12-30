@@ -6,7 +6,7 @@ This is a suwizx project created with Better-T-Stack CLI.
 
 This is a monorepo with the following structure:
 
-- **`apps/web/`** - Frontend application (Next.js)
+- **`apps/web/`** - Frontend application (Astro, static, no client-side JavaScript)
 
 - **`apps/server/`** - Backend server (Hono)
 
@@ -35,13 +35,11 @@ Database schema files are located in `apps/server/src/db/schema/`
 ## API Structure
 
 - tRPC routers are in `apps/server/src/routers/`
-- Client-side tRPC utils are in `apps/web/src/utils/trpc.ts`
 
 ## Authentication
 
 Authentication is enabled in this project:
 - Server auth logic is in `apps/server/src/lib/auth.ts`
-- Web app auth client is in `apps/web/src/lib/auth-client.ts`
 
 ## Adding More Features
 

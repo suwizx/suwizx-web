@@ -1,0 +1,23 @@
+order: 12
+title: Tewport
+role: Full-stack Developer
+period: Oct 2026 – Dec 2026
+image: ../../assets/works/tewport.webp
+description:
+- Built the staff registration system for Tewport, a student-run activity where seniors review high school
+  students' portfolios for IT@KMITL applications.
+- Built the booking website with a teammate, including portfolio upload and a queue shared with the team's
+  Discord bot.
+- Created the brand guideline, logo files and event posters.
+tech:
+- React
+- TanStack Router
+- Elysia
+- Better Auth
+- Drizzle ORM
+- Cloudflare Workers
+- Cloudflare D1
+- Cloudflare R2
+- Tailwind CSS
+links:
+- https://tewport.creasy.club

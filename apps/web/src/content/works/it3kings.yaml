@@ -1,0 +1,23 @@
+order: 3
+title: IT·3·Kings 21 Platform
+featured: true
+role: Full-stack Developer
+period: Sep 2026 – Present
+image: ../../assets/works/it3kings.webp
+description:
+- Main developer of the platform for IT·3·Kings, a sports event for IT students from KMUTT, KMUTNB and
+  KMITL, including a staff portal with departments, roles and a shared calendar.
+- Built athlete registration and review, event tickets with QR check-in, and live match scores and brackets.
+- Covered the platform with automated tests.
+tech:
+- TanStack Start
+- Hono
+- Better Auth
+- Drizzle ORM
+- Cloudflare D1
+- Cloudflare Workers
+- Tailwind CSS
+- shadcn/ui
+- Biome
+links:
+- https://it3kings.com

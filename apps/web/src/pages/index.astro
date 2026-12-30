@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import About from "@/sections/About.astro";
+import Activities from "@/sections/Activities.astro";
+import Awards from "@/sections/Awards.astro";
+import Experience from "@/sections/Experience.astro";
+import Info from "@/sections/Info.astro";
+import Skills from "@/sections/Skills.astro";
+import Works from "@/sections/Works.astro";
+---
+
+<BaseLayout>
+  <main class="flex w-full max-w-xl flex-col gap-10 p-4 py-20">
+    <Info />
+    <About />
+    <Experience />
+    <Skills />
+    <Works />
+    <Awards />
+    <Activities />
+  </main>
+</BaseLayout>

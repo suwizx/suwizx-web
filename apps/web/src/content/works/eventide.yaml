@@ -1,0 +1,27 @@
+order: 6
+title: Eventide
+role: Full-stack Developer (Course Project)
+period: Sep 2026 – Oct 2026
+image: ../../assets/works/eventide.webp
+description:
+- Built an event ticketing site with a team for a Cloud Computing course, as a first hands-on microservices
+  project rather than a production-grade service.
+- Led development of the auth, event, registration and payment services, with timed seat holds, QR tickets
+  and Stripe checkout.
+- Helped run it on Kubernetes (Amazon EKS), then load-tested it with read traffic at up to 800 requests
+  per second to study autoscaling, bottlenecks and running costs; 99.93% of 393,524 requests succeeded.
+tech:
+- TypeScript
+- Bun
+- Elysia
+- React
+- TanStack Router
+- PostgreSQL
+- Drizzle ORM
+- Redis
+- Stripe
+- Docker
+- Kubernetes
+- Helm
+- Terraform
+- AWS

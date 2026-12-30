@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import LogoItem from "@/components/LogoItem.astro";
+
+const awards = (await getCollection("awards"))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.order - b.order);
+---
+
+<section class="flex w-full flex-col gap-4">
+  <h2 class="font-bold text-2xl">Awards</h2>
+  <ul class="flex flex-col gap-4">
+    {
+      awards.map(({ logo, title, description }) => (
+        <LogoItem logo={logo} title={title} description={description} />
+      ))
+    }
+  </ul>
+</section>
