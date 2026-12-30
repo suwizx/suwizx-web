@@ -10,7 +10,7 @@
   "backend": "hono",
   "runtime": "workers",
   "frontend": [
-    "next"
+    "astro"
   ],
   "addons": [
     "pwa",
