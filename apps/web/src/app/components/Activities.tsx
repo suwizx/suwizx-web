@@ -1,3 +1,5 @@
+import { ShowMore } from "@/components/show-more";
+
 interface Activity {
   title: string;
   description: string;
@@ -66,18 +68,35 @@ const activities: Activity[] = [
   },
 ];
 
+const FEATURED_COUNT = 4;
+
+function ActivityList({ items }: { items: Activity[] }) {
+  return (
+    <ul className="flex flex-col gap-4">
+      {items.map((activity) => (
+        <li key={activity.title}>
+          <h3 className="font-semibold">{activity.title}</h3>
+          <p>{activity.description}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Activities() {
+  const others = activities.slice(FEATURED_COUNT);
   return (
     <section className="flex flex-col gap-4 w-full">
       <h2 className="text-2xl font-bold">Leadership &amp; Activities</h2>
-      <ul className="flex flex-col gap-4">
-        {activities.map((activity) => (
-          <li key={activity.title}>
-            <h3 className="font-semibold">{activity.title}</h3>
-            <p>{activity.description}</p>
-          </li>
-        ))}
-      </ul>
+      <ActivityList items={activities.slice(0, FEATURED_COUNT)} />
+      <ShowMore
+        more={`Show ${others.length} more activities`}
+        less="Show fewer activities"
+      >
+        <div className="pt-4">
+          <ActivityList items={others} />
+        </div>
+      </ShowMore>
     </section>
   );
 }

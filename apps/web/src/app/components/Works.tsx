@@ -1,5 +1,6 @@
 interface Work {
   title: string;
+  featured?: boolean;
   role: string;
   period?: string;
   description: string[];
@@ -12,37 +13,15 @@ interface Work {
 }
 
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip";
+import { ShowMore } from "@/components/show-more";
 import ProgressiveImage from "@/components/utils/ProgressiveImage";
 import { TooltipTrigger } from "@radix-ui/react-tooltip";
 import { ArrowUpRight, Link } from "lucide-react";
 
 const works: Work[] = [
   {
-    title: "IT@KMITL Open House 2026 Opening Game",
-    role: "Full-stack Developer",
-    period: "Aug 2026 – Sep 2026",
-    description: [
-      "Built a five-minute interactive show, used live at the opening ceremony, where the audience joins from their phones and plays one spaceship mission together, in sync with the stage screen.",
-      "Built the real-time WebSocket server and an operator console for running the show, load-tested with 300 simulated players and no disconnections.",
-      "Produced the show's narration with Gemini text-to-speech, with key scenes advancing when the narration ends.",
-      "Built a live Q&A section, also used at the event, where the audience sends questions from their phones and Gemini reads them aloud, with the audio prepared as each question arrives for immediate playback.",
-    ],
-    tech: [
-      "React",
-      "TypeScript",
-      "Bun",
-      "Elysia",
-      "WebSocket",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Docker",
-      "Tailwind CSS",
-      "Playwright",
-      "Gemini TTS",
-    ],
-  },
-  {
     title: "Creasy Photo",
+    featured: true,
     role: "Full-stack Developer",
     period: "Jul 2026 – Present",
     description: [
@@ -62,10 +41,15 @@ const works: Work[] = [
       "Tailwind CSS",
       "Playwright",
     ],
+    image: {
+      normal: "/works/lossless/creasy-photo.webp",
+      small: "/works/lossy/creasy-photo-lossy.jpg",
+    },
     links: ["https://photo.creasy.club"],
   },
   {
     title: "Creasy Club Website",
+    featured: true,
     role: "Full-stack Developer",
     period: "Jul 2026",
     description: [
@@ -92,6 +76,7 @@ const works: Work[] = [
   },
   {
     title: "IT·3·Kings 21 Platform",
+    featured: true,
     role: "Full-stack Developer",
     period: "Sep 2026 – Present",
     description: [
@@ -110,7 +95,36 @@ const works: Work[] = [
       "shadcn/ui",
       "Biome",
     ],
+    image: {
+      normal: "/works/lossless/it3kings.webp",
+      small: "/works/lossy/it3kings-lossy.jpg",
+    },
     links: ["https://it3kings.com"],
+  },
+  {
+    title: "IT@KMITL Open House 2026 Opening Game",
+    featured: true,
+    role: "Full-stack Developer",
+    period: "Aug 2026 – Sep 2026",
+    description: [
+      "Built a five-minute interactive show, used live at the opening ceremony, where the audience joins from their phones and plays one spaceship mission together, in sync with the stage screen.",
+      "Built the real-time WebSocket server and an operator console for running the show, load-tested with 300 simulated players and no disconnections.",
+      "Produced the show's narration with Gemini text-to-speech, with key scenes advancing when the narration ends.",
+      "Built a live Q&A section, also used at the event, where the audience sends questions from their phones and Gemini reads them aloud, with the audio prepared as each question arrives for immediate playback.",
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "Bun",
+      "Elysia",
+      "WebSocket",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Docker",
+      "Tailwind CSS",
+      "Playwright",
+      "Gemini TTS",
+    ],
   },
   {
     title: "Sairahut 10 Monorepo",
@@ -133,6 +147,10 @@ const works: Work[] = [
       "Docker",
       "Nginx",
     ],
+    image: {
+      normal: "/works/lossless/sairahut.webp",
+      small: "/works/lossy/sairahut-lossy.jpg",
+    },
   },
   {
     title: "Eventide",
@@ -159,6 +177,10 @@ const works: Work[] = [
       "Terraform",
       "AWS",
     ],
+    image: {
+      normal: "/works/lossless/eventide.webp",
+      small: "/works/lossy/eventide-lossy.jpg",
+    },
   },
   {
     title: "IT Camp 22 Website",
@@ -182,6 +204,10 @@ const works: Work[] = [
       "Turborepo",
       "Biome",
     ],
+    image: {
+      normal: "/works/lossless/itcamp22.webp",
+      small: "/works/lossy/itcamp22-lossy.jpg",
+    },
   },
   {
     title: "ToBeIT 68 Website",
@@ -249,7 +275,6 @@ const works: Work[] = [
       normal: "/works/lossless/oph.png",
       small: "/works/lossy/oph-lossy.jpg",
     },
-    links: ["https://openhouse.it.kmitl.ac.th"],
   },
   {
     title: "Pre-Programming 68 Website",
@@ -295,6 +320,10 @@ const works: Work[] = [
       "Cloudflare R2",
       "Tailwind CSS",
     ],
+    image: {
+      normal: "/works/lossless/tewport.webp",
+      small: "/works/lossy/tewport-lossy.jpg",
+    },
     links: ["https://tewport.creasy.club"],
   },
   {
@@ -337,6 +366,10 @@ const works: Work[] = [
       "Cloudflare Workers",
       "Cloudflare Pages",
     ],
+    image: {
+      normal: "/works/lossless/ywc21.webp",
+      small: "/works/lossy/ywc21-lossy.jpg",
+    },
     links: ["https://present21.ywc.in.th", "https://countdown21.ywc.in.th"],
   },
   {
@@ -357,58 +390,86 @@ const works: Work[] = [
   },
 ];
 
+const featuredWorks = works.filter((work) => work.featured);
+const otherWorks = works.filter((work) => !work.featured);
+
+function WorkCard({ work }: { work: Work }) {
+  const summary = work.description.slice(0, 1);
+  const details = work.description.slice(1);
+  return (
+    <div className="flex flex-col gap-4">
+      {work.image && (
+        <ProgressiveImage
+          normal={work.image.normal}
+          small={work.image.small}
+          alt={work.title}
+        />
+      )}
+      <div>
+        <h3 className="font-semibold text-xl uppercase">{work.title}</h3>
+        <p className="text-sm text-primary uppercase font-mono">
+          {work.role}
+        </p>
+        {work.period && (
+          <p className="text-sm text-muted-foreground">{work.period}</p>
+        )}
+      </div>
+      <ul className="list-disc pl-5 flex flex-col gap-1">
+        {summary.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      {details.length > 0 && (
+        <ShowMore more="More details" less="Less details" className="text-sm">
+          <ul className="list-disc pl-5 pt-2 flex flex-col gap-1 text-base">
+            {details.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </ShowMore>
+      )}
+      <p className="text-sm text-muted-foreground">
+        {work.tech.join(" · ")}
+      </p>
+      {work.links?.map((link) => (
+        <Tooltip key={link}>
+          <TooltipTrigger asChild>
+            <a
+              href={link}
+              className="underline hover:text-primary font-medium flex items-center gap-1 w-fit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.split("://")[1]} <ArrowUpRight size={"1.2em"} />
+            </a>
+          </TooltipTrigger>
+          <TooltipContent className="flex items-center gap-1">
+            Visit Website
+            <Link size={"1em"} />
+          </TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+  );
+}
+
 export default function Works() {
   return (
-    <section className="flex flex-col gap-6 w-full">
-      <h2 className="text-2xl font-bold">Works</h2>
-      <div className="flex flex-col gap-10">
-        {works.map((work,idx) => (
-          <div key={idx} className="flex flex-col gap-4">
-            {work.image && (
-              <ProgressiveImage
-                normal={work.image.normal}
-                small={work.image.small}
-                alt={work.title}
-              />
-            )}
-            <div>
-              <h3 className="font-semibold text-xl uppercase">{work.title}</h3>
-              <p className="text-sm text-primary uppercase font-mono">
-                {work.role}
-              </p>
-              {work.period && (
-                <p className="text-sm text-muted-foreground">{work.period}</p>
-              )}
-            </div>
-            <ul className="list-disc pl-5 flex flex-col gap-1">
-              {work.description.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="text-sm text-muted-foreground">
-              {work.tech.join(" · ")}
-            </p>
-            {work.links?.map((link) => (
-              <Tooltip key={link}>
-                <TooltipTrigger asChild>
-                  <a
-                    href={link}
-                    className="underline hover:text-primary font-medium flex items-center gap-1 w-fit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {link.split("://")[1]} <ArrowUpRight size={"1.2em"} />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent className="flex items-center gap-1">
-                  Visit Website
-                  <Link size={"1em"} />
-                </TooltipContent>
-              </Tooltip>
-            ))}
-          </div>
-        ))}
-      </div>
+    <section className="flex flex-col gap-10 w-full">
+      <h2 className="text-2xl font-bold -mb-4">Works</h2>
+      {featuredWorks.map((work) => (
+        <WorkCard key={work.title} work={work} />
+      ))}
+      <ShowMore
+        more={`Show ${otherWorks.length} more works`}
+        less="Show fewer works"
+      >
+        <div className="flex flex-col gap-10 pt-10">
+          {otherWorks.map((work) => (
+            <WorkCard key={work.title} work={work} />
+          ))}
+        </div>
+      </ShowMore>
     </section>
   );
 }
