@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ProgressiveImage from "@/components/utils/ProgressiveImage";
 
 function EntryLogo({ src }: { src: string }) {
   return (
@@ -20,11 +19,6 @@ export default function Experience() {
       <section className="flex flex-col gap-4 w-full">
         <h2 className="text-2xl font-bold">Experience</h2>
         <div className="flex flex-col gap-4">
-          <ProgressiveImage
-            normal="/works/lossless/softnetics.webp"
-            small="/works/lossy/softnetics-lossy.jpg"
-            alt="Softnetics, a technology consultancy in software and AI"
-          />
           <div className="flex gap-3">
             <EntryLogo src="/icons/softnetics.svg" />
             <div>
@@ -55,11 +49,6 @@ export default function Experience() {
       <section className="flex flex-col gap-4 w-full">
         <h2 className="text-2xl font-bold">Education</h2>
         <div className="flex flex-col gap-4">
-          <ProgressiveImage
-            normal="/works/lossless/itkmitl.webp"
-            small="/works/lossy/itkmitl-lossy.jpg"
-            alt="Common area at the School of Information Technology, KMITL"
-          />
           <div className="flex gap-3">
             <EntryLogo src="/icons/itkmitl.svg" />
             <div>
