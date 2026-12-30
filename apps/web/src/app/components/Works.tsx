@@ -13,6 +13,7 @@ interface Work {
 }
 
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip";
+import { TechIcon } from "@/components/tech-icon";
 import { ShowMore } from "@/components/show-more";
 import ProgressiveImage from "@/components/utils/ProgressiveImage";
 import { TooltipTrigger } from "@radix-ui/react-tooltip";
@@ -125,9 +126,13 @@ const works: Work[] = [
       "Playwright",
       "Gemini TTS",
     ],
+    image: {
+      normal: "/works/lossless/oph2026.webp",
+      small: "/works/lossy/oph2026-lossy.jpg",
+    },
   },
   {
-    title: "Sairahut 10 Monorepo",
+    title: "Sairahut 10",
     role: "Full-stack Developer",
     period: "Jul 2025 – Aug 2025",
     description: [
@@ -428,9 +433,13 @@ function WorkCard({ work }: { work: Work }) {
           </ul>
         </ShowMore>
       )}
-      <p className="text-sm text-muted-foreground">
-        {work.tech.join(" · ")}
-      </p>
+      <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+        {work.tech.map((name) => (
+          <li key={name} className="flex items-center gap-1">
+            <TechIcon name={name} /> {name}
+          </li>
+        ))}
+      </ul>
       {work.links?.map((link) => (
         <Tooltip key={link}>
           <TooltipTrigger asChild>
