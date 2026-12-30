@@ -24,7 +24,7 @@ type LinkItem = {
 
 const links: LinkItem[] = [
   {
-    href: "https://www.facebook.com/suwizx",
+    href: "https://www.facebook.com/suwizx07/",
     icon: SiFacebook,
     label: "Facebook",
   },
