@@ -1,0 +1,66 @@
+---
+import { getImage } from "astro:assets";
+import portrait from "@/assets/suwijak-promsatid.jpg";
+import { socialLinks } from "@/data/links";
+
+interface Props {
+  name: string;
+  description: string;
+}
+
+const { name, description } = Astro.props;
+const home = new URL("/", Astro.site).href;
+
+const image = await getImage({
+  src: portrait,
+  width: 800,
+  height: 800,
+  fit: "cover",
+  position: "top",
+  format: "jpg",
+});
+
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${home}#website`,
+      url: home,
+      name,
+      alternateName: "suwizx",
+      inLanguage: "en",
+      publisher: { "@id": `${home}#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${home}#profile`,
+      url: home,
+      name,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${home}#website` },
+      mainEntity: { "@id": `${home}#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${home}#person`,
+      name,
+      alternateName: "suwizx",
+      url: home,
+      image: new URL(image.src, Astro.site).href,
+      sameAs: socialLinks.map((link) => link.href).filter((href) => href.startsWith("https://")),
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "King Mongkut's Institute of Technology Ladkrabang",
+        url: "https://www.kmitl.ac.th",
+      },
+    },
+  ],
+};
+
+// Escaped so that no text in the data can close the script element
+const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

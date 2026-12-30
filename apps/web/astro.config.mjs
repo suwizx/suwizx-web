@@ -1,10 +1,11 @@
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   site: "https://suwizx.dev",
-  integrations: [icon()],
+  integrations: [icon(), sitemap()],
   vite: { plugins: [tailwindcss()] },
   fonts: [
     {

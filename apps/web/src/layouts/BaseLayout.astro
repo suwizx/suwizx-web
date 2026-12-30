@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import StructuredData from "@/components/StructuredData.astro";
 import "@/styles/global.css";
 
 interface Props {
@@ -13,6 +14,7 @@ const name = "Suwijak Promsatid";
 const pageTitle = title ? `${title} | Suwizx` : name;
 const description =
   "Hi, I'm Suwijak Promsatid (suwizx). Welcome to my personal website where I share my work, projects, and thoughts.";
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL("/open-graph.jpg", Astro.site).href;
 ---
 
@@ -35,23 +37,26 @@ const ogImage = new URL("/open-graph.jpg", Astro.site).href;
         <meta name="robots" content="noindex" />
       ) : (
         <>
-          <link rel="canonical" href={Astro.site} />
+          <link rel="canonical" href={canonical} />
+          <link rel="sitemap" href="/sitemap-index.xml" />
           <meta name="robots" content="index, follow" />
           <meta
             name="googlebot"
             content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
           />
+          <StructuredData name={name} description={description} />
         </>
       )
     }
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://suwizx.dev" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={name} />
     <meta property="og:title" content={name} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={name} />
@@ -60,6 +65,7 @@ const ogImage = new URL("/open-graph.jpg", Astro.site).href;
     <meta name="twitter:title" content={name} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={name} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />

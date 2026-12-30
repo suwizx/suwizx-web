@@ -1,0 +1,8 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Kept short instead of "immutable": this also applies to 404 responses, and for about a
+# minute after a deploy a new page can ask for a file that the old version does not have
+/_astro/*
+  Cache-Control: public, max-age=3600
