@@ -3,17 +3,15 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { IconType } from "@icons-pack/react-simple-icons";
+import { TechIcon } from "@/components/tech-icon";
 import { LinkIcon } from "lucide-react";
 
 interface SkillBadgeProps {
   name: string;
-  icon: IconType;
-  color: string;
   link?: string;
 }
 
-export function SkillBadge({ name, icon: Icon, color, link }: SkillBadgeProps) {
+export function SkillBadge({ name, link }: SkillBadgeProps) {
   return (
     <Tooltip>
       <TooltipTrigger
@@ -27,11 +25,11 @@ export function SkillBadge({ name, icon: Icon, color, link }: SkillBadgeProps) {
             rel="noreferrer"
             className="flex gap-1 items-center text-nowrap flex-nowrap"
           >
-            <Icon className="size-4" color={color} /> {name}
+            <TechIcon name={name} /> {name}
           </a>
         ) : (
           <span>
-            <Icon className="size-4" color={color} /> {name}
+            <TechIcon name={name} /> {name}
           </span>
         )}
       </TooltipTrigger>

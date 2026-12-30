@@ -11,7 +11,8 @@ export default function About() {
   return (
     <section className="flex flex-col gap-4 w-full ">
       <p className="inline ">
-        I am Suwijak Promsatid, a passionate undergraduate student in{" "}
+        I am Suwijak Promsatid, a full-stack TypeScript developer and third-year
+        student in{" "}
         <span>
           <Tooltip>
             <TooltipTrigger className="inline-flex w-fit gap-1 border border-border bg-card rounded-md px-1 items-center align-middle">
@@ -27,7 +28,7 @@ export default function About() {
             <TooltipContent>Information Technology at KMITL</TooltipContent>
           </Tooltip>
         </span>{" "}
-        and an active participant in the{" "}
+        and an alumnus of{" "}
         <span>
           <Tooltip>
             <TooltipTrigger className="inline-flex w-fit gap-1 border border-border bg-card rounded-md px-1 items-center align-middle">
@@ -43,12 +44,14 @@ export default function About() {
             <TooltipContent>Young Webmasters Camp 20</TooltipContent>
           </Tooltip>
         </span>{" "}
-        on a programming major.
+        in the Web Programming major.
       </p>
       <p>
-        I have a strong interest in web development and am always eager to
-        explore new technologies. My passion is to create user-friendly websites
-        that simplify complex ideas and make them accessible to everyone.
+        I build and ship web applications with React, Next.js and SvelteKit on
+        Cloudflare Workers, including official event platforms for KMITL&apos;s
+        IT faculty. I interned at Softnetics on internal operations tooling for
+        point-of-sale fleets, and I use AI coding agents such as Claude Code
+        daily, with automated tests and code review to check their work.
       </p>
       <p>
         I actively participate in tech events and meetups such as{" "}
@@ -126,7 +129,7 @@ export default function About() {
         , etc.
       </p>
       <p>
-        Additionally, my friends and I founded a technology club called "
+        Additionally, my friends and I co-founded a technology club called "
         <span>
           <Tooltip>
             <TooltipTrigger className="inline-flex w-fit gap-1 border border-border bg-card rounded-md px-1 py-0.5 items-center align-middle">

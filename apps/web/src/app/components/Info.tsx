@@ -11,20 +11,20 @@ import {
   SiInstagram,
   type IconType,
 } from "@icons-pack/react-simple-icons";
-import { Dot } from "lucide-react";
+import { Dot, Linkedin, type LucideIcon } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 type LinkItem = {
   href: Route;
-  icon: IconType;
+  icon: IconType | LucideIcon;
   label: string;
 };
 
 const links: LinkItem[] = [
   {
-    href: "https://www.facebook.com/suwizx",
+    href: "https://www.facebook.com/suwizx07/",
     icon: SiFacebook,
     label: "Facebook",
   },
@@ -37,6 +37,11 @@ const links: LinkItem[] = [
     href: "https://github.com/suwizx",
     icon: SiGithub,
     label: "GitHub",
+  },
+  {
+    href: "https://www.linkedin.com/in/suwizx",
+    icon: Linkedin,
+    label: "LinkedIn",
   },
   {
     href: "mailto:suwijak.pak@gmail.com",
@@ -183,7 +188,7 @@ export default function Info() {
             alt="Creasy Club Logo"
             className="border size-5 border-border bg-card rounded-md p-1 box-content"
           />
-          Founder of{" "}
+          Co-founder of{" "}
           <a
             href="https://creasy.club"
             rel="noopener noreferrer"
