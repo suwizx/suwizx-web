@@ -1,0 +1,224 @@
+---
+// Counts down the last minute of the year in the visitor's own time zone, then hangs a string
+// of lights at the top of the page for the first week of January.
+// Preview at any time: ?newyear starts 60 seconds before midnight, ?newyear=10 starts 10 seconds
+// before, and ?newyear=0 shows only the lights.
+const colors = ["var(--primary)", "oklch(0.82 0.16 80)", "oklch(0.78 0.13 220)"];
+
+const ring = Array.from({ length: 60 }, (_, i) => {
+  const angle = (i / 60) * 2 * Math.PI;
+  return {
+    x: 200 + 180 * Math.sin(angle),
+    y: 200 - 180 * Math.cos(angle),
+    color: colors[i % colors.length],
+  };
+});
+
+// Six bulbs per swag, so the three colors repeat evenly from one swag to the next
+const swagWidth = 240;
+const bulbs = Array.from({ length: 6 }, (_, i) => {
+  const t = (i + 0.5) / 6;
+  return { x: t * swagWidth, y: 4 + 2 * t * (1 - t) * 44, color: colors[i % colors.length] };
+});
+---
+
+<div
+  id="new-year-bar"
+  hidden
+  class="absolute inset-x-0 top-0 flex h-20 flex-col items-center overflow-hidden"
+>
+  <div aria-hidden="true" class="flex h-11 shrink-0 justify-center">
+    {
+      Array.from({ length: 16 }, (_, swag) => (
+        <svg width={swagWidth} height="44" viewBox={`0 0 ${swagWidth} 44`} class="shrink-0">
+          <path
+            d={`M0 4Q${swagWidth / 2} 48 ${swagWidth} 4`}
+            fill="none"
+            stroke="var(--muted-foreground)"
+            stroke-width="1.5"
+          />
+          {bulbs.map(({ x, y, color }, i) => (
+            <g transform={`translate(${x} ${y})`}>
+              <rect x="-2" y="-1" width="4" height="5" rx="1" fill="var(--muted-foreground)" />
+              <ellipse
+                class="bulb"
+                cy="9"
+                rx="4"
+                ry="5.5"
+                fill={color}
+                style={`animation-delay:${-((swag * 6 + i) % 4) * 0.6}s`}
+              />
+            </g>
+          ))}
+        </svg>
+      ))
+    }
+  </div>
+  <p class="font-semibold text-sm">Happy New Year <span data-year class="text-primary"></span></p>
+</div>
+
+<!-- Focus starts on the dialog, so the Skip button has no focus ring until someone tabs to it -->
+<dialog id="new-year-countdown" aria-label="New Year countdown" tabindex="-1" autofocus>
+  <div class="relative grid aspect-square w-[min(88vw,72dvh)] place-items-center">
+    <svg aria-hidden="true" viewBox="0 0 400 400" class="absolute inset-0 size-full">
+      {ring.map(({ x, y, color }) => <circle cx={x} cy={y} r="5" style={`--lit:${color}`} />)}
+    </svg>
+    <div class="flex flex-col items-center gap-2 text-center">
+      <p
+        data-number
+        aria-hidden="true"
+        class="font-bold text-[min(34vw,28dvh)] tabular-nums leading-none tracking-tighter data-year:text-[min(26vw,21dvh)]"
+      >
+      </p>
+      <p data-caption class="text-base sm:text-xl"></p>
+    </div>
+  </div>
+  <form method="dialog" class="absolute right-4 bottom-4">
+    <button
+      class="cursor-pointer rounded-md px-3 py-2 text-sm underline outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      Skip
+    </button>
+  </form>
+</dialog>
+
+<style>
+  .bulb {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes twinkle {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  dialog {
+    width: 100dvw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    place-items: center;
+    /* Always night, in both color schemes */
+    background: oklch(0.141 0.005 285.823);
+    color: oklch(0.985 0 0);
+    outline: none;
+    opacity: 0;
+    transition: opacity 0.6s ease-out;
+  }
+
+  dialog[open] {
+    display: grid;
+  }
+
+  dialog[open]:not([data-closing]) {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  circle {
+    fill: oklch(1 0 0 / 14%);
+    transition: fill 0.3s;
+  }
+
+  circle[data-lit] {
+    fill: var(--lit);
+    filter: drop-shadow(0 0 6px var(--lit));
+  }
+</style>
+
+<script>
+  const SECOND = 1000;
+  const COUNTDOWN = 60 * SECOND;
+  const FINALE = 4 * SECOND;
+  const LIGHTS_UP = 7 * 24 * 60 * 60 * SECOND;
+
+  const bar = document.querySelector<HTMLElement>("#new-year-bar")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#new-year-countdown")!;
+  const number = dialog.querySelector<HTMLElement>("[data-number]")!;
+  const caption = dialog.querySelector<HTMLElement>("[data-caption]")!;
+  const lights = dialog.querySelectorAll("circle");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /** The New Year that is coming up in December, or this year's in any other month */
+  function newYearFor(time: number) {
+    const date = new Date(time);
+    return date.getFullYear() + (date.getMonth() === 11 ? 1 : 0);
+  }
+
+  let clockOffset = 0;
+  const preview = new URLSearchParams(location.search).get("newyear");
+  if (preview !== null) {
+    const seconds = preview === "" ? 60 : Number(preview);
+    const midnight = new Date(new Date().getFullYear() + 1, 0, 1).getTime();
+    if (Number.isFinite(seconds)) clockOffset = midnight - seconds * SECOND - Date.now();
+  }
+
+  let timer: number | undefined;
+  let skipped = false;
+  let shown = "";
+
+  function show(text: string, captionText: string, lit: number) {
+    if (text === shown) return;
+    shown = text;
+    number.textContent = text;
+    number.toggleAttribute("data-year", text.length > 2);
+    caption.textContent = captionText;
+    lights.forEach((light, i) => light.toggleAttribute("data-lit", i < lit));
+    if (!reducedMotion.matches) {
+      number.animate([{ transform: "scale(1.12)" }, { transform: "none" }], {
+        duration: 400,
+        easing: "ease-out",
+      });
+    }
+  }
+
+  function tick() {
+    clearTimeout(timer);
+    const now = Date.now() + clockOffset;
+    const year = newYearFor(now);
+    const sinceMidnight = now - new Date(year, 0, 1).getTime();
+    // Checked at least once a minute, because long timers drift while a computer sleeps
+    let wait = 60 * SECOND;
+
+    bar.hidden = sinceMidnight < 0 || sinceMidnight >= LIGHTS_UP;
+    bar.querySelector("[data-year]")!.textContent = String(year);
+
+    if (sinceMidnight < -COUNTDOWN) {
+      wait = Math.min(wait, -COUNTDOWN - sinceMidnight);
+    } else if (sinceMidnight < 0) {
+      const left = Math.ceil(-sinceMidnight / SECOND);
+      show(String(left), `until ${year}`, 60 - left);
+      if (!dialog.open && !skipped) dialog.showModal();
+      wait = -sinceMidnight - (left - 1) * SECOND;
+    } else if (dialog.open && sinceMidnight < FINALE) {
+      show(String(year), "Happy New Year", 60);
+      wait = FINALE - sinceMidnight;
+    } else if (dialog.open) {
+      dialog.dataset.closing = "";
+      setTimeout(() => dialog.close(), 600);
+    }
+
+    timer = window.setTimeout(tick, Math.max(wait, 20));
+  }
+
+  dialog.addEventListener("close", () => {
+    skipped = true;
+  });
+  document.addEventListener("visibilitychange", tick);
+  tick();
+</script>
