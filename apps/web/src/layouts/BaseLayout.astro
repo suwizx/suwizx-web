@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import NewYear from "@/components/NewYear.astro";
 import StructuredData from "@/components/StructuredData.astro";
 import "@/styles/global.css";
 
@@ -74,6 +75,7 @@ const ogImage = new URL("/open-graph.jpg", Astro.site).href;
     <Font cssVariable="--font-geist" preload />
   </head>
   <body>
+    <NewYear />
     <div class="relative grid min-h-svh justify-center overflow-x-clip">
       <slot />
     </div>
