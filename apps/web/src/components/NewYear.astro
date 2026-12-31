@@ -54,10 +54,24 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
       ))
     }
   </div>
-  <p class="font-semibold text-sm">Happy New Year <span data-year class="text-primary"></span></p>
+  <p class="sr-only">Happy New Year <span data-year></span></p>
+  {/* Two identical halves, so moving by one half loops without a jump */}
+  <div aria-hidden="true" class="marquee flex w-max self-start font-semibold text-sm">
+    {
+      Array.from({ length: 40 }, () => (
+        <span class="flex shrink-0 items-center gap-6 pr-6">
+          <span>
+            Happy New Year <span data-year class="text-primary" />
+          </span>
+          <span class="size-1.5 rounded-full bg-primary" />
+        </span>
+      ))
+    }
+  </div>
 </div>
 
 <dialog id="new-year-countdown" aria-label="New Year countdown" tabindex="-1">
+  <canvas aria-hidden="true" class="absolute inset-0 size-full"></canvas>
   <div class="relative grid aspect-square w-[min(88vw,72dvh)] place-items-center">
     <svg aria-hidden="true" viewBox="0 0 400 400" class="absolute inset-0 size-full">
       {ring.map(({ x, y, color }) => <circle cx={x} cy={y} r="5" style={`--lit:${color}`} />)}
@@ -91,6 +105,22 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
   @keyframes twinkle {
     50% {
       opacity: 0.35;
+    }
+  }
+
+  .marquee {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: marquee 90s linear infinite;
+    }
+
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
     }
   }
 
@@ -141,9 +171,11 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
 </style>
 
 <script>
+  import { startFireworks } from "@/scripts/fireworks";
+
   const SECOND = 1000;
   const COUNTDOWN = 60 * SECOND;
-  const FINALE = 4 * SECOND;
+  const FINALE = 8 * SECOND;
   const LIGHTS_UP = 7 * 24 * 60 * 60 * SECOND;
 
   const bar = document.querySelector<HTMLElement>("#new-year-bar")!;
@@ -171,19 +203,62 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
   let opened = false;
   let shown = "";
 
-  function show(text: string, captionText: string, lit: number) {
+  function showSecond(left: number, year: number) {
+    const text = String(left);
     if (text === shown) return;
     shown = text;
     number.textContent = text;
-    number.toggleAttribute("data-year", text.length > 2);
-    caption.textContent = captionText;
-    lights.forEach((light, i) => light.toggleAttribute("data-lit", i < lit));
+    caption.textContent = `until ${year}`;
+    lights.forEach((light, i) => light.toggleAttribute("data-lit", i < 60 - left));
     if (!reducedMotion.matches) {
       number.animate([{ transform: "scale(1.12)" }, { transform: "none" }], {
         duration: 400,
         easing: "ease-out",
       });
     }
+  }
+
+  function showYear(year: number) {
+    const text = String(year);
+    if (text === shown) return;
+    shown = text;
+    number.setAttribute("data-year", "");
+    number.textContent = text;
+    caption.textContent = "Happy New Year";
+    lights.forEach((light) => light.toggleAttribute("data-lit", true));
+    if (reducedMotion.matches) return;
+
+    // Roll each digit that changes from the old year to the new one, such as the 6 to the 7
+    const before = String(year - 1);
+    number.replaceChildren(
+      ...[...text].map((digit, i) => {
+        if (digit === before[i]) return digit;
+        const slot = document.createElement("span");
+        slot.className = "inline-block h-[1em] overflow-y-clip align-top";
+        const roll = document.createElement("span");
+        roll.className = "block";
+        for (const value of [before[i], digit]) {
+          const line = document.createElement("span");
+          line.className = "block h-[1em]";
+          line.textContent = value;
+          roll.append(line);
+        }
+        roll.animate([{ transform: "none" }, { transform: "translateY(-50%)" }], {
+          delay: 500,
+          duration: 900,
+          easing: "cubic-bezier(0.65, 0, 0.2, 1)",
+          fill: "both",
+        });
+        slot.append(roll);
+        return slot;
+      }),
+    );
+
+    const colors = [...lights]
+      .slice(0, 3)
+      .map((light) => getComputedStyle(light).getPropertyValue("--lit").trim());
+    const stop = startFireworks(dialog.querySelector("canvas")!, colors, FINALE - 1.5 * SECOND);
+    dialog.addEventListener("close", stop, { once: true });
   }
 
   function tick() {
@@ -195,13 +270,13 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     let wait = 60 * SECOND;
 
     bar.hidden = sinceMidnight < 0 || sinceMidnight >= LIGHTS_UP;
-    bar.querySelector("[data-year]")!.textContent = String(year);
+    for (const element of bar.querySelectorAll("[data-year]")) element.textContent = String(year);
 
     if (sinceMidnight < -COUNTDOWN) {
       wait = Math.min(wait, -COUNTDOWN - sinceMidnight);
     } else if (sinceMidnight < 0) {
       const left = Math.ceil(-sinceMidnight / SECOND);
-      show(String(left), `until ${year}`, 60 - left);
+      showSecond(left, year);
       // Only once, so it stays closed after Skip or Esc
       if (!opened) {
         opened = true;
@@ -211,7 +286,7 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
       }
       wait = -sinceMidnight - (left - 1) * SECOND;
     } else if (dialog.open && sinceMidnight < FINALE) {
-      show(String(year), "Happy New Year", 60);
+      showYear(year);
       wait = FINALE - sinceMidnight;
     } else if (dialog.open) {
       dialog.dataset.closing = "";
