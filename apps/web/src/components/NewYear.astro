@@ -168,7 +168,7 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
   }
 
   let timer: number | undefined;
-  let skipped = false;
+  let opened = false;
   let shown = "";
 
   function show(text: string, captionText: string, lit: number) {
@@ -202,7 +202,9 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     } else if (sinceMidnight < 0) {
       const left = Math.ceil(-sinceMidnight / SECOND);
       show(String(left), `until ${year}`, 60 - left);
-      if (!dialog.open && !skipped) {
+      // Only once, so it stays closed after Skip or Esc
+      if (!opened) {
+        opened = true;
         dialog.showModal();
         // Not on the Skip button, which would show its focus ring for the whole countdown
         dialog.focus();
@@ -219,9 +221,6 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     timer = window.setTimeout(tick, Math.max(wait, 20));
   }
 
-  dialog.addEventListener("close", () => {
-    skipped = true;
-  });
   document.addEventListener("visibilitychange", tick);
   tick();
 </script>
