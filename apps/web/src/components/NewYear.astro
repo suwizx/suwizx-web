@@ -57,8 +57,7 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
   <p class="font-semibold text-sm">Happy New Year <span data-year class="text-primary"></span></p>
 </div>
 
-<!-- Focus starts on the dialog, so the Skip button has no focus ring until someone tabs to it -->
-<dialog id="new-year-countdown" aria-label="New Year countdown" tabindex="-1" autofocus>
+<dialog id="new-year-countdown" aria-label="New Year countdown" tabindex="-1">
   <div class="relative grid aspect-square w-[min(88vw,72dvh)] place-items-center">
     <svg aria-hidden="true" viewBox="0 0 400 400" class="absolute inset-0 size-full">
       {ring.map(({ x, y, color }) => <circle cx={x} cy={y} r="5" style={`--lit:${color}`} />)}
@@ -203,7 +202,11 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     } else if (sinceMidnight < 0) {
       const left = Math.ceil(-sinceMidnight / SECOND);
       show(String(left), `until ${year}`, 60 - left);
-      if (!dialog.open && !skipped) dialog.showModal();
+      if (!dialog.open && !skipped) {
+        dialog.showModal();
+        // Not on the Skip button, which would show its focus ring for the whole countdown
+        dialog.focus();
+      }
       wait = -sinceMidnight - (left - 1) * SECOND;
     } else if (dialog.open && sinceMidnight < FINALE) {
       show(String(year), "Happy New Year", 60);
