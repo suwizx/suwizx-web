@@ -1,116 +1,77 @@
 ---
-// Counts down the last minute of the year in the visitor's own time zone, then hangs a string
-// of lights at the top of the page for the first week of January.
+// Counts down the last minute of the year in the visitor's own time zone, then puts a New Year
+// bar at the top of the page for the first week of January. Fireworks go off behind the page until
+// the end of 3 January. It all looks like a terminal.
 // Preview at any time: ?newyear starts 60 seconds before midnight, ?newyear=10 starts 10 seconds
-// before, and ?newyear=0 shows only the lights.
-const colors = ["var(--primary)", "oklch(0.82 0.16 80)", "oklch(0.78 0.13 220)"];
-
-const ring = Array.from({ length: 60 }, (_, i) => {
-  const angle = (i / 60) * 2 * Math.PI;
-  return {
-    x: 200 + 180 * Math.sin(angle),
-    y: 200 - 180 * Math.cos(angle),
-    color: colors[i % colors.length],
-  };
-});
-
-// Six bulbs per swag, so the three colors repeat evenly from one swag to the next
-const swagWidth = 240;
-const bulbs = Array.from({ length: 6 }, (_, i) => {
-  const t = (i + 0.5) / 6;
-  return { x: t * swagWidth, y: 4 + 2 * t * (1 - t) * 44, color: colors[i % colors.length] };
-});
+// before, and ?newyear=0 shows the page just after midnight.
 ---
 
-<div
-  id="new-year-bar"
-  hidden
-  class="absolute inset-x-0 top-0 flex h-20 flex-col items-center overflow-hidden"
->
-  <div aria-hidden="true" class="flex h-11 shrink-0 justify-center">
-    {
-      Array.from({ length: 16 }, (_, swag) => (
-        <svg width={swagWidth} height="44" viewBox={`0 0 ${swagWidth} 44`} class="shrink-0">
-          <path
-            d={`M0 4Q${swagWidth / 2} 48 ${swagWidth} 4`}
-            fill="none"
-            stroke="var(--muted-foreground)"
-            stroke-width="1.5"
-          />
-          {bulbs.map(({ x, y, color }, i) => (
-            <g transform={`translate(${x} ${y})`}>
-              <rect x="-2" y="-1" width="4" height="5" rx="1" fill="var(--muted-foreground)" />
-              <ellipse
-                class="bulb"
-                cy="9"
-                rx="4"
-                ry="5.5"
-                fill={color}
-                style={`animation-delay:${-((swag * 6 + i) % 4) * 0.6}s`}
-              />
-            </g>
-          ))}
-        </svg>
-      ))
-    }
-  </div>
+<div id="new-year-bar" hidden class="terminal overflow-hidden border-white/10 border-b py-4">
+  <canvas aria-hidden="true" class="mb-3 h-12 w-full motion-reduce:hidden"></canvas>
   <p class="sr-only">Happy New Year <span data-year></span></p>
   {/* Two identical halves, so moving by one half loops without a jump */}
-  <div aria-hidden="true" class="marquee flex w-max self-start font-semibold text-sm">
+  <div aria-hidden="true" class="marquee flex w-max text-sm">
     {
       Array.from({ length: 40 }, () => (
-        <span class="flex shrink-0 items-center gap-6 pr-6">
+        <span class="flex shrink-0 gap-12 pr-12">
           <span>
-            Happy New Year <span data-year class="text-primary" />
+            happy new year <span data-year class="accent" />
           </span>
-          <span class="size-1.5 rounded-full bg-primary" />
+          <span class="star">*</span>
         </span>
       ))
     }
   </div>
 </div>
+{/* Shows the bar before the first paint, so it does not push the page down after it loads */}
+<script is:inline>
+  {
+    const today = new Date();
+    document.getElementById("new-year-bar").hidden = today.getMonth() > 0 || today.getDate() > 7;
+    for (const year of document.querySelectorAll("#new-year-bar [data-year]")) {
+      year.textContent = today.getFullYear();
+    }
+  }
+</script>
 
-<dialog id="new-year-countdown" aria-label="New Year countdown" tabindex="-1">
+{/* Behind the page, so the text stays readable and the links stay clickable */}
+<canvas
+  id="new-year-fireworks"
+  hidden
+  aria-hidden="true"
+  class="-z-10 pointer-events-none fixed inset-x-0 top-0 h-lvh w-full opacity-90 dark:opacity-70 motion-reduce:hidden"
+></canvas>
+
+<dialog id="new-year-countdown" class="terminal" aria-label="New Year countdown" tabindex="-1">
   <canvas aria-hidden="true" class="absolute inset-0 size-full"></canvas>
-  <div class="relative grid aspect-square w-[min(88vw,72dvh)] place-items-center">
-    <svg aria-hidden="true" viewBox="0 0 400 400" class="absolute inset-0 size-full">
-      {ring.map(({ x, y, color }) => <circle cx={x} cy={y} r="5" style={`--lit:${color}`} />)}
-    </svg>
-    <div class="flex flex-col items-center gap-2 text-center">
-      <p
-        data-number
-        aria-hidden="true"
-        class="font-bold text-[min(34vw,28dvh)] tabular-nums leading-none tracking-tighter data-year:text-[min(26vw,21dvh)]"
-      >
-      </p>
-      <p data-caption class="text-base sm:text-xl"></p>
-    </div>
-  </div>
   <form method="dialog" class="absolute right-4 bottom-4">
     <button
-      class="cursor-pointer rounded-md px-3 py-2 text-sm underline outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      class="cursor-pointer rounded-md px-3 py-2 text-sm outline-none hover:text-white focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
-      Skip
+      <span aria-hidden="true">^C</span> <span class="underline">skip</span>
     </button>
   </form>
 </dialog>
 
 <style>
-  .bulb {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: twinkle 2.4s ease-in-out infinite;
-    }
+  /* Always dark, in both color schemes */
+  .terminal {
+    background: #0c0c10;
+    color: #f4f4f6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
-  @keyframes twinkle {
-    50% {
-      opacity: 0.35;
-    }
+  .accent {
+    color: #ff4fcf;
+  }
+
+  .star {
+    color: #ffc247;
   }
 
   .marquee {
     @media (prefers-reduced-motion: no-preference) {
-      animation: marquee 90s linear infinite;
+      animation: marquee 110s linear infinite;
     }
 
     &:hover {
@@ -129,17 +90,10 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     max-width: none;
     height: 100dvh;
     max-height: none;
-    place-items: center;
-    /* Always night, in both color schemes */
-    background: oklch(0.141 0.005 285.823);
-    color: oklch(0.985 0 0);
+    color: #8b8b96;
     outline: none;
     opacity: 0;
     transition: opacity 0.6s ease-out;
-  }
-
-  dialog[open] {
-    display: grid;
   }
 
   dialog[open]:not([data-closing]) {
@@ -158,38 +112,22 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     overflow: hidden;
     overscroll-behavior: contain;
   }
-
-  circle {
-    fill: oklch(1 0 0 / 14%);
-    transition: fill 0.3s;
-  }
-
-  circle[data-lit] {
-    fill: var(--lit);
-    filter: drop-shadow(0 0 6px var(--lit));
-  }
 </style>
 
 <script>
-  import { startFireworks } from "@/scripts/fireworks";
+  import { DIM, drawNumber, Fireworks, PINK, SHOWS, Terminal, WHITE } from "@/scripts/ascii";
 
   const SECOND = 1000;
   const COUNTDOWN = 60 * SECOND;
   const FINALE = 8 * SECOND;
-  const LIGHTS_UP = 7 * 24 * 60 * 60 * SECOND;
+  const DAY = 24 * 60 * 60 * SECOND;
+  const BAR_UP = 7 * DAY;
+  const FIREWORKS_UP = 3 * DAY;
 
   const bar = document.querySelector<HTMLElement>("#new-year-bar")!;
   const dialog = document.querySelector<HTMLDialogElement>("#new-year-countdown")!;
-  const number = dialog.querySelector<HTMLElement>("[data-number]")!;
-  const caption = dialog.querySelector<HTMLElement>("[data-caption]")!;
-  const lights = dialog.querySelectorAll("circle");
+  const sky = document.querySelector<HTMLCanvasElement>("#new-year-fireworks")!;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-  /** The New Year that is coming up in December, or this year's in any other month */
-  function newYearFor(time: number) {
-    const date = new Date(time);
-    return date.getFullYear() + (date.getMonth() === 11 ? 1 : 0);
-  }
 
   let clockOffset = 0;
   const preview = new URLSearchParams(location.search).get("newyear");
@@ -199,94 +137,143 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     if (Number.isFinite(seconds)) clockOffset = midnight - seconds * SECOND - Date.now();
   }
 
+  /** The New Year that is coming up in December, or this year's in any other month */
+  function clock() {
+    const now = Date.now() + clockOffset;
+    const date = new Date(now);
+    const year = date.getFullYear() + (date.getMonth() === 11 ? 1 : 0);
+    return { year, sinceMidnight: now - new Date(year, 0, 1).getTime() };
+  }
+
+  /** Calls `draw` for every frame until it returns false */
+  function animate(draw: (seconds: number) => boolean) {
+    let previous = performance.now();
+    requestAnimationFrame(function frame(now) {
+      const seconds = Math.min(Math.max(now - previous, 0) / SECOND, 0.05);
+      previous = now;
+      if (draw(seconds)) requestAnimationFrame(frame);
+    });
+  }
+
+  function playCountdown() {
+    const narrow = innerWidth < 640;
+    const terminal = new Terminal(dialog.querySelector("canvas")!, narrow ? 8 : 12);
+    const fireworks = new Fireworks(SHOWS.midnight);
+    const barLength = narrow ? 30 : 60;
+    const margin = narrow ? 1 : 3;
+
+    animate((seconds) => {
+      const { year, sinceMidnight } = clock();
+      const left = Math.max(0, Math.ceil(-sinceMidnight / SECOND));
+      const text = String(year);
+      const before = String(year - 1);
+      terminal.clear();
+
+      if (left === 0 && !reducedMotion.matches) {
+        fireworks.draw(terminal, seconds, sinceMidnight < FINALE - 1.5 * SECOND);
+      }
+
+      const command = narrow ? `countdown ${year}` : `countdown --from ${before} --to ${year}`;
+      terminal.write(margin, 1, "suwizx", PINK);
+      terminal.write(margin + 6, 1, "@dev ~ %", DIM);
+      terminal.write(margin + 15, 1, command, WHITE);
+      if (left % 2 === 1) terminal.put(margin + 16 + command.length, 1, "█", WHITE);
+
+      let row: number;
+      if (left > 0) {
+        row = drawNumber(terminal, String(left));
+      } else if (sinceMidnight < 0.5 * SECOND && !reducedMotion.matches) {
+        row = drawNumber(terminal, before);
+      } else {
+        // The digits that change scramble before they settle, such as the 6 into the 7
+        const settled = sinceMidnight > 1.3 * SECOND || reducedMotion.matches;
+        row = drawNumber(terminal, text, (i) => {
+          if (text[i] === before[i]) return "plain";
+          return settled ? "accent" : "scrambled";
+        });
+      }
+
+      const done = Math.floor(((60 - left) / 60) * barLength);
+      const start = Math.round((terminal.columns - barLength - 2) / 2);
+      terminal.put(start, row + 2, "[", DIM);
+      for (let i = 0; i < barLength; i++) {
+        const character = i < done ? "=" : i === done ? ">" : "·";
+        terminal.put(start + 1 + i, row + 2, character, i < done ? PINK : DIM);
+      }
+      terminal.put(start + 1 + barLength, row + 2, "]", DIM);
+      if (left > 0) terminal.writeCentered(row + 4, `${60 - left}/60 loading ${year}`, DIM);
+      else terminal.writeCentered(row + 4, "done. happy new year", WHITE);
+
+      return dialog.open;
+    });
+  }
+
+  let barPlaying = false;
+  let barOnScreen = false;
+
+  function playBar() {
+    if (barPlaying || reducedMotion.matches) return;
+    barPlaying = true;
+    const terminal = new Terminal(bar.querySelector("canvas")!, 8);
+    const fireworks = new Fireworks(SHOWS.topBar);
+    animate((seconds) => {
+      terminal.clear();
+      fireworks.draw(terminal, seconds, true);
+      barPlaying = barOnScreen;
+      return barPlaying;
+    });
+  }
+
+  // Draws only while the bar can be seen. A hidden bar counts as off screen.
+  new IntersectionObserver(([entry]) => {
+    barOnScreen = entry.isIntersecting;
+    if (barOnScreen) playBar();
+  }).observe(bar);
+
+  let skyPlaying = false;
+
+  function playSky() {
+    if (skyPlaying || reducedMotion.matches) return;
+    skyPlaying = true;
+    const terminal = new Terminal(sky, innerWidth < 640 ? 8 : 10);
+    const fireworks = new Fireworks(SHOWS.page);
+    animate((seconds) => {
+      terminal.clear();
+      fireworks.draw(terminal, seconds, true);
+      skyPlaying = !sky.hidden;
+      return skyPlaying;
+    });
+  }
+
   let timer: number | undefined;
   let opened = false;
-  let shown = "";
-
-  function showSecond(left: number, year: number) {
-    const text = String(left);
-    if (text === shown) return;
-    shown = text;
-    number.textContent = text;
-    caption.textContent = `until ${year}`;
-    lights.forEach((light, i) => light.toggleAttribute("data-lit", i < 60 - left));
-    if (!reducedMotion.matches) {
-      number.animate([{ transform: "scale(1.12)" }, { transform: "none" }], {
-        duration: 400,
-        easing: "ease-out",
-      });
-    }
-  }
-
-  function showYear(year: number) {
-    const text = String(year);
-    if (text === shown) return;
-    shown = text;
-    number.setAttribute("data-year", "");
-    number.textContent = text;
-    caption.textContent = "Happy New Year";
-    lights.forEach((light) => light.toggleAttribute("data-lit", true));
-    if (reducedMotion.matches) return;
-
-    // Roll each digit that changes from the old year to the new one, such as the 6 to the 7
-    const before = String(year - 1);
-    number.replaceChildren(
-      ...[...text].map((digit, i) => {
-        if (digit === before[i]) return digit;
-        const slot = document.createElement("span");
-        slot.className = "inline-block h-[1em] overflow-y-clip align-top";
-        const roll = document.createElement("span");
-        roll.className = "block";
-        for (const value of [before[i], digit]) {
-          const line = document.createElement("span");
-          line.className = "block h-[1em]";
-          line.textContent = value;
-          roll.append(line);
-        }
-        roll.animate([{ transform: "none" }, { transform: "translateY(-50%)" }], {
-          delay: 500,
-          duration: 900,
-          easing: "cubic-bezier(0.65, 0, 0.2, 1)",
-          fill: "both",
-        });
-        slot.append(roll);
-        return slot;
-      }),
-    );
-
-    const colors = [...lights]
-      .slice(0, 3)
-      .map((light) => getComputedStyle(light).getPropertyValue("--lit").trim());
-    const stop = startFireworks(dialog.querySelector("canvas")!, colors, FINALE - 1.5 * SECOND);
-    dialog.addEventListener("close", stop, { once: true });
-  }
 
   function tick() {
     clearTimeout(timer);
-    const now = Date.now() + clockOffset;
-    const year = newYearFor(now);
-    const sinceMidnight = now - new Date(year, 0, 1).getTime();
+    const { year, sinceMidnight } = clock();
     // Checked at least once a minute, because long timers drift while a computer sleeps
-    let wait = 60 * SECOND;
+    let wait = COUNTDOWN;
 
-    bar.hidden = sinceMidnight < 0 || sinceMidnight >= LIGHTS_UP;
+    bar.hidden = sinceMidnight < 0 || sinceMidnight >= BAR_UP;
     for (const element of bar.querySelectorAll("[data-year]")) element.textContent = String(year);
+
+    // Not while the countdown covers the page
+    sky.hidden = sinceMidnight < 0 || sinceMidnight >= FIREWORKS_UP || dialog.open;
+    if (!sky.hidden) playSky();
 
     if (sinceMidnight < -COUNTDOWN) {
       wait = Math.min(wait, -COUNTDOWN - sinceMidnight);
     } else if (sinceMidnight < 0) {
-      const left = Math.ceil(-sinceMidnight / SECOND);
-      showSecond(left, year);
-      // Only once, so it stays closed after Skip or Esc
+      // Only once, so it stays closed after it is skipped
       if (!opened) {
         opened = true;
         dialog.showModal();
-        // Not on the Skip button, which would show its focus ring for the whole countdown
+        // Not on the skip button, which would show its focus ring for the whole countdown
         dialog.focus();
+        playCountdown();
       }
-      wait = -sinceMidnight - (left - 1) * SECOND;
+      wait = -sinceMidnight;
     } else if (dialog.open && sinceMidnight < FINALE) {
-      showYear(year);
       wait = FINALE - sinceMidnight;
     } else if (dialog.open) {
       dialog.dataset.closing = "";
@@ -296,6 +283,10 @@ const bulbs = Array.from({ length: 6 }, (_, i) => {
     timer = window.setTimeout(tick, Math.max(wait, 20));
   }
 
+  dialog.addEventListener("keydown", (event) => {
+    if (event.ctrlKey && event.key === "c") dialog.close();
+  });
+  dialog.addEventListener("close", tick);
   document.addEventListener("visibilitychange", tick);
   tick();
 </script>
